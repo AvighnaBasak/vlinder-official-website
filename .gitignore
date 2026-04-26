@@ -32,3 +32,7 @@ build
 .env.development.local
 .env.test.local
 
+# Vlinder Specific
+vlinder-v2-README.md
+.claude
+.vscode

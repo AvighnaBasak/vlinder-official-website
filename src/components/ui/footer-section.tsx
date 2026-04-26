@@ -1,107 +1,100 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Github, Instagram, Linkedin } from 'lucide-react';
-import butterflyLogo from './vlinder-butterfly.png';
+import { Github, Instagram, Linkedin } from "lucide-react";
+import butterflyLogo from "./vlinder-butterfly.png";
 
-interface FooterLink {
-  title: string;
-  href: string;
-  icon?: React.ComponentType<{ className?: string }>;
-}
-
-interface FooterSection {
-  label: string;
-  links: FooterLink[];
-}
-
-const footerLinks: FooterSection[] = [
+const footerLinks = [
   {
-    label: 'Product',
+    label: "Product",
     links: [
-      { title: 'Features', href: '#features' },
-      { title: 'Download', href: '#download' },
-      { title: 'Image', href: '#screenshot' },
+      { title: "Features", href: "#features" },
+      { title: "Showcase", href: "#showcase" },
+      { title: "Download", href: "#download" },
     ],
   },
   {
-    label: 'Social Links',
+    label: "Connect",
     links: [
-      { title: 'GitHub', href: 'https://github.com/AvighnaBasak', icon: Github },
-      { title: 'Instagram', href: 'https://www.instagram.com/kira.html_/?hl=en', icon: Instagram },
-      { title: 'LinkedIn', href: 'https://www.linkedin.com/in/avighna-basak-8a0405371/', icon: Linkedin },
+      {
+        title: "GitHub",
+        href: "https://github.com/AvighnaBasak",
+        icon: Github,
+      },
+      {
+        title: "Instagram",
+        href: "https://www.instagram.com/kira.html_/?hl=en",
+        icon: Instagram,
+      },
+      {
+        title: "LinkedIn",
+        href: "https://www.linkedin.com/in/avighna-basak-8a0405371/",
+        icon: Linkedin,
+      },
     ],
   },
 ];
 
 export function Footer() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const AnimatedContainer = ({ delay = 0.1, className, children }: { delay?: number; className?: string; children: React.ReactNode }) => {
-    if (shouldReduceMotion) {
-      return <div className={className}>{children}</div>;
-    }
-
-    return (
-      <motion.div
-        initial={{ filter: 'blur(4px)', translateY: -8, opacity: 0 }}
-        whileInView={{ filter: 'blur(0px)', translateY: 0, opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ delay, duration: 0.8 }}
-        className={className}
-      >
-        {children}
-      </motion.div>
-    );
-  };
-
   return (
-    <footer className="relative w-full bg-[#030303] border-t border-white/10">
-      <div className="absolute top-0 right-1/2 left-1/2 h-px w-1/3 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-full blur" />
-
-      <div className="max-w-7xl mx-auto px-6 py-12 lg:py-16">
-        <div className="grid w-full gap-8 xl:grid-cols-3 xl:gap-8">
-          <AnimatedContainer className="space-y-4">
-            <div className="flex items-center gap-3">
-              <img src={butterflyLogo} alt="Vlinder Browser" className="w-10 h-10" />
-              <h3 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-300 via-white/90 to-rose-300">
-                Vlinder 
-              </h3>
+    <footer className="relative border-t border-white/[0.04]">
+      <div className="max-w-[1200px] mx-auto px-6 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          <div className="space-y-4">
+            <div className="flex items-center gap-2.5">
+              <img
+                src={butterflyLogo}
+                alt="Vlinder"
+                className="w-7 h-7"
+              />
+              <span className="text-white font-semibold text-sm tracking-tight">
+                Vlinder
+              </span>
             </div>
-            <p className="text-white/40 text-sm">
-              © 2025 Vlinder. All rights reserved.
+            <p className="text-white/25 text-xs leading-relaxed max-w-xs">
+              The most feature-complete open-source Electron browser.
+              Privacy-first, ad-free, and built for you.
             </p>
-            <p className="text-white/30 text-xs">
-              Website and Browser made by Avighna Basak
-            </p>
-          </AnimatedContainer>
-
-          <div className="mt-10 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
-            {footerLinks.map((section, index) => (
-              <AnimatedContainer key={section.label} delay={0.1 + index * 0.1}>
-                <div className="mb-10 md:mb-0">
-                  <h3 className="text-white/60 text-xs uppercase tracking-wider mb-4">{section.label}</h3>
-                  <ul className="text-white/40 space-y-2 text-sm">
-                    {section.links.map((link) => (
-                      <li key={link.title}>
-                        <a
-                          href={link.href}
-                          target={link.href.startsWith('http') ? '_blank' : undefined}
-                          rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          className="inline-flex items-center gap-2 hover:text-white transition-colors duration-300"
-                        >
-                          {link.icon && <link.icon className="size-4" />}
-                          {link.title}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </AnimatedContainer>
-            ))}
           </div>
+
+          {footerLinks.map((section) => (
+            <div key={section.label}>
+              <h4 className="text-white/30 text-[11px] font-medium uppercase tracking-widest mb-4">
+                {section.label}
+              </h4>
+              <ul className="space-y-2.5">
+                {section.links.map((link) => (
+                  <li key={link.title}>
+                    <a
+                      href={link.href}
+                      target={
+                        link.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        link.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      className="inline-flex items-center gap-2 text-white/35 hover:text-white/70 text-sm transition-colors duration-200"
+                    >
+                      {"icon" in link && link.icon && (
+                        <link.icon className="w-3.5 h-3.5" />
+                      )}
+                      {link.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 pt-6 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <p className="text-white/20 text-xs">
+            &copy; {new Date().getFullYear()} Vlinder. All rights reserved.
+          </p>
+          <p className="text-white/15 text-xs">
+            Made by Avighna Basak
+          </p>
         </div>
       </div>
     </footer>
   );
 }
-
